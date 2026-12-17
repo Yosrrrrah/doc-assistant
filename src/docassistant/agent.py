@@ -48,7 +48,8 @@ def generate(state):
         return {"answer": "Je n'ai rien trouvé dans la documentation."}
     if not os.getenv("GROQ_API_KEY"):
         return {"answer": "Mode sans LLM, meilleur passage [1] :\n\n" + passages[0]["text"][:800]}
-    system = ("Réponds dans la langue de la question, uniquement à partir des sources. "
+    system = ("Answer in the same language as the question. "
+              "Réponds uniquement à partir des sources. "
               "Cite chaque affirmation avec [n] et précise la version. "
               "Si les sources ne suffisent pas, dis-le.")
     msg = llm().invoke([("system", system),
