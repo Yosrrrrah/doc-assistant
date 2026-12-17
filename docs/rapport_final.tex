@@ -1,0 +1,602 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+  french,
+  a4paper,
+]{report}
+\usepackage{xcolor}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\ifLuaTeX
+\usepackage[bidi=basic,shorthands=off,]{babel}
+\else
+\usepackage[bidi=default,shorthands=off,]{babel}
+\fi
+\ifLuaTeX
+  \usepackage{selnolig} % disable illegal ligatures
+\fi
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdflang={fr-FR},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Assistant de documentation technique versionnée\\
+  (Python 3.12 / 3.13)\\[1em]
+  \large Rapport technique final}
+\author{Nom : [nom]\\Formation : [formation]\\Encadrant : [encadrant]}
+\date{17 décembre 2026\\Longueur : environ 7 pages}
+
+\begin{document}
+
+\maketitle
+
+{
+\setcounter{tocdepth}{2}
+\tableofcontents
+}
+\chapter{Rapport technique}\label{rapport-technique}
+
+\section{1. Résumé}\label{ruxe9sumuxe9}
+
+Ce projet est un assistant de consultation de la documentation Python.
+Il aide à trouver une réponse adaptée à Python 3.12 ou 3.13. Il indexe
+des pages de la documentation CPython, récupère des passages pertinents
+et les transmet à un agent qui formule une réponse avec des citations.
+
+La recherche combine BM25 et des embeddings stockés dans ChromaDB. La
+fusion utilise Reciprocal Rank Fusion (RRF) et filtre les documents
+selon la version choisie. Un agent LangGraph appelle un serveur MCP qui
+expose trois outils : recherche documentaire, comparaison de versions et
+recherche de dépannage. Une interface Streamlit présente la réponse et
+des liens vers les pages sources.
+
+L'indexation exécutée a produit 12 183 passages. Sur le benchmark de 68
+questions, BM25 obtient de meilleurs résultats que l'hybride en anglais
+et un meilleur MRR en dépannage. L'hybride obtient de meilleurs
+résultats en français. La pondération de BM25 augmente les résultats
+anglais, mais dégrade le français pour les poids testés supérieurs à 1.
+Aucun poids alternatif n'est retenu à ce stade.
+
+\section{2. Problématique et
+objectifs}\label{probluxe9matique-et-objectifs}
+
+La documentation Python évolue entre les versions. Une instruction
+valide pour Python 3.13 peut ne pas s'appliquer à Python 3.12. Le besoin
+est donc de retrouver des passages documentaires associés à une version
+précise, puis de répondre en indiquant les sources.
+
+Les objectifs réalisés dans le code sont :
+
+\begin{itemize}
+\tightlist
+\item
+  ingérer les pages de documentation des versions 3.12 et 3.13 ;
+\item
+  associer à chaque passage sa version, son module et son origine ;
+\item
+  rechercher avec BM25 et, lorsque la recherche dense est activée, avec
+  des embeddings ;
+\item
+  router la question vers un outil MCP approprié ;
+\item
+  générer une réponse à partir des passages récupérés et y placer des
+  références ;
+\item
+  permettre à l'utilisateur de choisir la version dans Streamlit.
+\end{itemize}
+
+Le projet cible les versions de la documentation, pas une analyse de
+l'interpréteur Python installé sur la machine. Le fichier
+\href{../pyproject.toml}{\texttt{pyproject.toml}} déclare toutefois
+\texttt{requires-python\ \textgreater{}=3.10}, alors que le titre et le
+contenu du projet mettent en avant Python 3.12 et 3.13. Cette différence
+est à vérifier.
+
+\section{3. Données, ingestion et
+métadonnées}\label{donnuxe9es-ingestion-et-muxe9tadonnuxe9es}
+
+Le module \href{../src/docassistant/ingest.py}{\texttt{ingest.py}}
+télécharge les archives CPython depuis GitHub pour les branches
+\texttt{3.12} et \texttt{3.13}. Il examine les répertoires
+\texttt{library}, \texttt{tutorial}, \texttt{howto} et
+\texttt{whatsnew}, puis conserve les fichiers RST.
+
+Le découpage reconnaît un titre RST à partir de sa ligne de
+soulignement. Le corps est séparé en morceaux d'au plus 2 500
+caractères. L'exécution d'ingestion mesurée a produit \textbf{12 183
+passages} au total pour les deux versions.
+
+Chaque passage contient notamment :
+
+\begin{itemize}
+\tightlist
+\item
+  un identifiant construit à partir de la version, de la page, de la
+  section et de la position du morceau ;
+\item
+  la version (\texttt{3.12} ou \texttt{3.13}), le module, le titre et le
+  texte ;
+\item
+  l'URL de la page de documentation ;
+\item
+  les changements reconnus par une expression régulière :
+  \texttt{versionadded}, \texttt{versionchanged},
+  \texttt{versionremoved} et certaines directives de dépréciation.
+\end{itemize}
+
+Les passages sont écrits dans \texttt{data/chunks.jsonl}. Si
+\texttt{USE\_DENSE=1}, les vecteurs et documents sont aussi enregistrés
+dans une collection ChromaDB persistante nommée \texttt{docs\_multi},
+sous \texttt{data/chroma}. Les embeddings sont calculés localement avec
+FastEmbed et le modèle
+\url{sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2},
+par lots de 32 pour l'embedding et de 200 passages pour l'indexation
+Chroma.
+
+Les branches GitHub utilisées sont mobiles : le code ne mémorise pas le
+commit exact de CPython téléchargé. Une réindexation ultérieure peut
+donc produire un corpus différent. La date d'ingestion et la révision
+source devraient être conservées pour rendre les mesures reproductibles.
+
+\section{4. Architecture}\label{architecture}
+
+L'ingestion et la consultation sont deux chemins distincts. L'ingestion
+prépare les passages et l'index dense. À l'exécution, Streamlit appelle
+l'agent LangGraph, qui communique avec le serveur MCP en stdio.
+
+\begin{center}
+\newcommand{\archbox}[1]{%
+  \fbox{\parbox[c][0.85cm][c]{0.25\linewidth}{\centering #1}}}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{c}
+\archbox{Documentation CPython\\3.12 / 3.13}
+$\longrightarrow$
+\archbox{Ingestion RST}
+$\longrightarrow$
+\archbox{Passages JSONL}\\[0.35em]
+\archbox{Ingestion RST}
+$\longrightarrow$
+\archbox{FastEmbed}
+$\longrightarrow$
+\archbox{ChromaDB docs\_multi}\\[0.7em]
+\archbox{Utilisateur}
+$\longrightarrow$
+\archbox{Streamlit}
+$\longrightarrow$
+\archbox{Agent LangGraph}\\[0.35em]
+\archbox{Routeur et client MCP}
+$\longrightarrow$
+\archbox{Serveur MCP}
+$\longrightarrow$
+\archbox{Outils MCP}\\[0.35em]
+\archbox{JSONL + ChromaDB}
+$\longrightarrow$
+\archbox{BM25 + embeddings}
+$\longrightarrow$
+\archbox{Fusion RRF + top passages}\\[0.35em]
+\archbox{Passages cités}
+$\longrightarrow$
+\archbox{Génération Groq}
+$\longrightarrow$
+\archbox{Réponse et liens}
+\end{tabular}
+\end{center}
+
+Le stockage documentaire et la collection vectorielle sont locaux. La
+génération dépend d'un accès à Groq lorsque la clé et le modèle sont
+configurés. Le client MCP démarre le serveur en sous-processus stdio
+pour l'appel d'outil, puis ferme cette session.
+
+\section{5. Recherche : BM25, embeddings, fusion RRF et filtre de
+version}\label{recherche-bm25-embeddings-fusion-rrf-et-filtre-de-version}
+
+Dans \href{../src/docassistant/retrieval.py}{\texttt{retrieval.py}},
+BM25 indexe les termes issus du module, du titre et du texte. Le module
+est répété dans le texte d'indexation. La tokenisation passe en
+minuscules, utilise les caractères ASCII \texttt{{[}a-z0-9\_{]}} et
+retire une liste de mots vides anglais.
+
+La recherche dense interroge Chroma avec une contrainte sur la version.
+BM25 est également calculé sur le corpus déjà filtré par version. Les
+deux méthodes produisent chacune jusqu'à 30 résultats candidats. Lorsque
+la recherche dense est active, RRF fusionne leurs rangs sans comparer
+leurs scores bruts. Le paramètre de fusion RRF vaut 60 ; la recherche
+renvoie par défaut les cinq premiers passages.
+
+Le poids BM25 a été ajouté à RRF sous la forme \texttt{bm25\_weight}. Il
+multiplie la contribution BM25 \texttt{1\ /\ (60\ +\ rang\ +\ 1)} ; les
+autres listes gardent un poids de 1. La valeur par défaut reste 1.0, ce
+qui conserve le comportement de référence. L'expérience a comparé 1, 2,
+3 et 5 avec \texttt{USE\_DENSE=1}. Aucun poids alternatif n'est appliqué
+par défaut en attendant validation.
+
+Le filtrage de version est une protection importante contre les réponses
+fondées sur une documentation d'une autre version. Il ne garantit
+toutefois pas, à lui seul, que le passage récupéré répond précisément à
+la question.
+
+\section{6. Agent LangGraph, serveur MCP et les trois
+outils}\label{agent-langgraph-serveur-mcp-et-les-trois-outils}
+
+L'agent de \href{../src/docassistant/agent.py}{\texttt{agent.py}}
+construit un graphe à trois étapes : routage, appel d'outil, puis
+génération.
+
+Le routeur applique des règles textuelles :
+
+\begin{itemize}
+\tightlist
+\item
+  il détecte les chaînes \texttt{3.12} et \texttt{3.13} ;
+\item
+  il choisit la comparaison si les deux versions apparaissent ou si la
+  question contient des termes comme « compare », « différence » ou «
+  chang » ;
+\item
+  il choisit le dépannage si la question contient un nom d'erreur
+  reconnu, \texttt{traceback} ou \texttt{erreur} ;
+\item
+  il choisit sinon la recherche documentaire.
+\end{itemize}
+
+Le serveur
+\href{../src/docassistant/mcp_server.py}{\texttt{mcp\_server.py}} expose
+les trois outils suivants :
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{\texttt{search\_documentation}} : recherche les passages d'une
+  version donnée ;
+\item
+  \textbf{\texttt{compare\_versions}} : rassemble des passages de 3.12
+  et 3.13, des passages associés aux changements balisés et jusqu'à deux
+  passages de \texttt{whatsnew} ;
+\item
+  \textbf{\texttt{find\_troubleshooting\_steps}} : recherche à partir du
+  message d'erreur, enrichi des termes \texttt{error},
+  \texttt{exception} et \texttt{raised}.
+\end{enumerate}
+
+Le routage repose sur des mots-clés et expressions régulières ; ce n'est
+pas un classifieur sémantique. Les règles et les termes sont donc
+susceptibles de manquer des formulations inattendues.
+
+\section{7. Génération et
+citations}\label{guxe9nuxe9ration-et-citations}
+
+L'agent transmet au modèle jusqu'à huit passages. Le contexte fourni au
+modèle contient, pour chaque passage, une référence numérique, sa
+version, son module, son titre et au plus 1 200 caractères de texte.
+
+La consigne actuelle demande de répondre dans la langue de la question,
+de s'appuyer uniquement sur les sources, de citer chaque affirmation
+avec \texttt{{[}n{]}} et de préciser la version. Elle demande aussi de
+signaler les sources insuffisantes.
+
+Le modèle est créé par \texttt{ChatGroq}, avec \texttt{LLM\_MODEL}
+configurable et la valeur par défaut \url{openai/gpt-oss-120b}. La
+température est fixée à 0 et la limite à 1 500 tokens. Si la clé n'est
+pas disponible, le chemin de l'agent renvoie le premier passage comme
+extrait plutôt qu'une réponse générée. Le script d'évaluation de
+génération, lui, construit le juge dès le départ et échoue si Groq n'est
+pas configuré.
+
+Dans l'interface, les passages sont affichés sous forme de liens vers
+les pages documentaires. Les liens pointent vers la page, pas vers une
+ancre précise de section.
+
+\section{8. Interface Streamlit}\label{interface-streamlit}
+
+L'application \href{../app/streamlit_app.py}{\texttt{streamlit\_app.py}}
+présente un champ de question et un sélecteur de version. La version
+3.13 est sélectionnée par défaut. Après une réponse, elle affiche le
+texte généré, l'outil MCP utilisé, la version détectée et des liens vers
+les passages récupérés.
+
+Le test de l'interface dans
+\href{../tests/test_app.py}{\texttt{test\_app.py}} vérifie que
+l'application répond à une question sur TOML sans exception et qu'un
+lien vers \texttt{docs.python.org} apparaît. Ce test est conditionné à
+la présence des données ingérées.
+
+\section{9. Évaluation : méthode, résultats et
+pondération}\label{uxe9valuation-muxe9thode-ruxe9sultats-et-ponduxe9ration}
+
+Le fichier \href{../benchmark/evaluate.py}{\texttt{evaluate.py}} mesure
+la pertinence au niveau du module attendu. \textbf{Recall@5} compte une
+question comme trouvée si le module attendu apparaît parmi les cinq
+premiers résultats. Le \textbf{MRR} est l'inverse du rang du premier
+passage de ce module ; une absence dans le top 5 contribue zéro.
+
+Le benchmark contient 52 questions anglaises, 8 françaises et 8 de
+dépannage. Les résultats BM25 et hybrides ci-dessous sont ceux mesurés
+avec le benchmark du projet ; « hybride » correspond au poids BM25 de
+référence, 1.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1304}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1739}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1739}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1739}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1739}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1739}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Catégorie
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+n
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+BM25 Recall@5
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+BM25 MRR
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Hybride Recall@5
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Hybride MRR
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Anglais & 52 & 0,904 & 0,693 & 0,750 & 0,582 \\
+Français & 8 & 0,375 & 0,292 & 0,625 & 0,417 \\
+Dépannage & 8 & 0,875 & 0,812 & 0,875 & 0,781 \\
+\end{longtable}
+
+La comparaison des poids a été exécutée avec \texttt{USE\_DENSE=1}. Les
+colonnes indiquent Recall@5 / MRR.
+
+\begin{longtable}[]{@{}rrrr@{}}
+\toprule\noalign{}
+Poids BM25 & Anglais (n=52) & Français (n=8) & Dépannage (n=8) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 & 0,750 / 0,582 & 0,625 / 0,417 & 0,875 / 0,781 \\
+2 & 0,769 / 0,619 & 0,375 / 0,375 & 0,875 / 0,781 \\
+3 & 0,769 / 0,630 & 0,375 / 0,375 & 0,875 / 0,781 \\
+5 & 0,827 / 0,657 & 0,375 / 0,375 & 0,875 / 0,812 \\
+\end{longtable}
+
+Les résultats ne montrent pas une supériorité uniforme de la recherche
+hybride. À poids 1, BM25 seul est meilleur en anglais pour les deux
+mesures et a un MRR supérieur en dépannage ; l'hybride est meilleur en
+français. Augmenter le poids BM25 améliore les mesures anglaises dans
+ces essais, mais le Recall@5 français tombe de 0,625 à 0,375 pour les
+poids 2, 3 et 5. Les groupes français et dépannage ne comptent que huit
+questions chacun.
+
+La fidélité historique fournie pour le projet est \textbf{0,70 sur 10
+questions}, soit sept verdicts positifs sur dix. Le script envoie la
+réponse et ses sources au même modèle configuré que celui du générateur
+et demande un verdict \texttt{YES} ou \texttt{NO}. Cette mesure a été
+faite avant le changement de consigne de langue, si ce changement a été
+effectué ; elle ne mesure donc pas nécessairement la consigne actuelle.
+Elle n'a pas été recalculée pour ce rapport. Le script impose en outre
+une pause de 60 secondes dans sa boucle d'évaluation.
+
+La dernière exécution de \texttt{python\ -m\ pytest\ -q} après l'ajout
+du poids BM25 a réussi : \textbf{6 tests passés}. Cette validation porte
+sur le code et l'interface, pas sur la qualité sémantique des citations.
+
+\section{10. Analyse des échecs}\label{analyse-des-uxe9checs}
+
+Les résultats français varient fortement selon la fusion et le poids. Le
+corpus ingéré est la documentation CPython, principalement en anglais,
+et le tokenizer du code utilise une expression ASCII qui ne préserve pas
+directement les caractères accentués. Ces éléments peuvent contribuer
+aux résultats observés, mais les mesures ne démontrent pas à elles
+seules une relation causale.
+
+Le score historique de fidélité signifie que trois réponses sur dix
+n'ont pas reçu un verdict positif du juge. Le rapport de mesure
+disponible ne fournit pas le détail des affirmations concernées. Le
+script actuel affiche des verdicts, mais il n'enregistre pas un rapport
+structuré reliant chaque affirmation à un passage. Il n'est donc pas
+possible de nommer ici des affirmations précises non soutenues sans
+relancer et examiner ces réponses.
+
+Lors d'une exécution antérieure de \texttt{evaluate.py\ -\/-generation},
+Groq a levé une erreur parce qu'aucune clé API n'était alors disponible
+dans l'environnement. Cette tentative n'a produit aucun nouveau score de
+fidélité. Le résultat historique de 0,70 rapporté ci-dessus est distinct
+de cet essai interrompu.
+
+\section{11. Limites et perspectives}\label{limites-et-perspectives}
+
+Les limites directement visibles dans le code ou les mesures sont :
+
+\begin{itemize}
+\tightlist
+\item
+  le benchmark est petit, particulièrement en français et en dépannage ;
+\item
+  l'évaluation de la recherche porte sur le module attendu, pas sur la
+  pertinence complète de chaque passage ;
+\item
+  les questions du benchmark ne constituent pas un jeu de validation
+  indépendant de l'optimisation des poids ;
+\item
+  le tokenizer est ASCII et la liste de mots vides est anglaise ;
+\item
+  le routeur repose sur des mots-clés et des expressions régulières ;
+\item
+  les directives RST ne sont pas interprétées comme une structure
+  complète ; seules certaines balises de version sont extraites par
+  expression régulière ;
+\item
+  les sources viennent de branches mobiles et leur commit n'est pas
+  enregistré ;
+\item
+  le juge de fidélité utilise le même modèle configuré que le générateur
+  ;
+\item
+  le processus MCP est relancé pour chaque appel ;
+\item
+  les citations ciblent des pages, pas des sections.
+\end{itemize}
+
+Les pistes suivantes ne sont pas des fonctionnalités réalisées :
+constituer un jeu de validation indépendant et plus équilibré en
+langues, tester une tokenisation Unicode, enregistrer les révisions
+exactes du corpus, évaluer la fidélité avec une référence humaine ou un
+juge indépendant, ajouter des liens d'ancre et conserver le serveur MCP
+actif entre les questions. La valeur BM25 supérieure à 1 reste également
+à valider avant de la choisir comme défaut.
+
+\section{12. Conclusion}\label{conclusion}
+
+Le projet réunit une ingestion documentaire versionnée, une recherche
+BM25 et vectorielle, une fusion RRF, trois outils MCP, un agent
+LangGraph et une interface Streamlit. Le filtre de version et les
+métadonnées fournissent une base claire pour retrouver des sources
+pertinentes et afficher leur origine.
+
+Les mesures confirment que les résultats dépendent de la langue, de la
+catégorie et du poids de fusion. BM25 seul est meilleur dans certaines
+catégories ; l'hybride l'est dans d'autres. Les essais de pondération
+montrent un compromis entre l'anglais et le français, sans justifier un
+poids supérieur à 1 comme valeur par défaut avant validation sur des
+questions indépendantes.
+
+\section{Annexe : installation et
+commandes}\label{annexe-installation-et-commandes}
+
+Depuis la racine du projet, sous Windows :
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{python }\OperatorTok{{-}}\NormalTok{m venv }\OperatorTok{.}\FunctionTok{venv}
+\OperatorTok{.}\NormalTok{\textbackslash{}}\OperatorTok{.}\FunctionTok{venv}\NormalTok{\textbackslash{}Scripts\textbackslash{}Activate}\OperatorTok{.}\FunctionTok{ps1}
+\NormalTok{python }\OperatorTok{{-}}\NormalTok{m pip install }\OperatorTok{{-}}\NormalTok{r requirements}\OperatorTok{.}\FunctionTok{txt}
+\NormalTok{python }\OperatorTok{{-}}\NormalTok{m pip install }\OperatorTok{{-}}\NormalTok{e }\OperatorTok{.}
+\NormalTok{python }\OperatorTok{{-}}\NormalTok{m docassistant}\OperatorTok{.}\FunctionTok{ingest}
+\NormalTok{python }\OperatorTok{{-}}\NormalTok{m pytest }\OperatorTok{{-}}\NormalTok{q}
+\NormalTok{python benchmark}\OperatorTok{/}\NormalTok{evaluate}\OperatorTok{.}\FunctionTok{py}
+\NormalTok{python benchmark}\OperatorTok{/}\NormalTok{evaluate}\OperatorTok{.}\FunctionTok{py} \OperatorTok{{-}{-}}\NormalTok{generation}
+\NormalTok{streamlit run app}\OperatorTok{/}\NormalTok{streamlit\_app}\OperatorTok{.}\FunctionTok{py}
+\end{Highlighting}
+\end{Shaded}
+
+La génération et son évaluation nécessitent une clé Groq fournie
+localement par configuration. Le contenu de cette clé ne doit pas être
+placé dans le code ou dans le rapport.
+
+\section{Points à vérifier}\label{points-uxe0-vuxe9rifier}
+
+\begin{itemize}
+\tightlist
+\item
+  Remplacer \texttt{{[}nom{]}}, \texttt{{[}formation{]}} et
+  \texttt{{[}encadrant{]}} par les informations réelles.
+\item
+  Confirmer que l'estimation de sept pages correspond à la mise en page
+  finale.
+\item
+  Confirmer la date et la version exacte de la consigne de langue lors
+  de la mesure de fidélité à 0,70.
+\item
+  Archiver la sortie source et le commit CPython associés aux 12 183
+  passages.
+\item
+  Valider ou non un poids BM25 supérieur à 1 sur un jeu de questions
+  indépendant ; le défaut reste 1.0 en attendant.
+\item
+  Examiner les questions françaises ratées et les affirmations jugées
+  non soutenues ; les sorties agrégées seules ne les identifient pas.
+\item
+  Clarifier l'écart entre le titre/documentation du projet (Python
+  3.12/3.13) et \texttt{requires-python\ \textgreater{}=3.10} dans
+  \texttt{pyproject.toml}.
+\end{itemize}
+
+\end{document}
