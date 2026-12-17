@@ -1,0 +1,68 @@
+{"q": "serialize object to JSON string", "module": "json", "version": "3.12", "cat": "en"}
+{"q": "read rows as dictionaries", "module": "csv", "version": "3.13", "cat": "en"}
+{"q": "list files matching a glob pattern", "module": "pathlib", "version": "3.12", "cat": "en"}
+{"q": "run coroutines concurrently with a task group", "module": "asyncio", "version": "3.13", "cat": "en"}
+{"q": "configure basic log format", "module": "logging", "version": "3.12", "cat": "en"}
+{"q": "add an optional command line flag", "module": "argparse", "version": "3.13", "cat": "en"}
+{"q": "capture output of a command", "module": "subprocess", "version": "3.12", "cat": "en"}
+{"q": "parse an ISO 8601 date string", "module": "datetime", "version": "3.13", "cat": "en"}
+{"q": "count the most common elements", "module": "collections", "version": "3.12", "cat": "en"}
+{"q": "group consecutive items by key", "module": "itertools", "version": "3.13", "cat": "en"}
+{"q": "cache the results of a function", "module": "functools", "version": "3.12", "cat": "en"}
+{"q": "named groups in a regular expression", "module": "re", "version": "3.13", "cat": "en"}
+{"q": "use placeholders to avoid SQL injection", "module": "sqlite3", "version": "3.12", "cat": "en"}
+{"q": "protect shared data with a lock", "module": "threading", "version": "3.13", "cat": "en"}
+{"q": "pool of worker processes", "module": "multiprocessing", "version": "3.12", "cat": "en"}
+{"q": "default factory for a mutable field", "module": "dataclasses", "version": "3.13", "cat": "en"}
+{"q": "declare a TypedDict", "module": "typing", "version": "3.12", "cat": "en"}
+{"q": "automatic values for enum members", "module": "enum", "version": "3.13", "cat": "en"}
+{"q": "create a context manager from a generator", "module": "contextlib", "version": "3.12", "cat": "en"}
+{"q": "copy a directory tree recursively", "module": "shutil", "version": "3.13", "cat": "en"}
+{"q": "create a temporary directory", "module": "tempfile", "version": "3.12", "cat": "en"}
+{"q": "extract all files from a zip archive", "module": "zipfile", "version": "3.13", "cat": "en"}
+{"q": "extraction filter for safety", "module": "tarfile", "version": "3.12", "cat": "en"}
+{"q": "compute SHA-256 of a file", "module": "hashlib", "version": "3.13", "cat": "en"}
+{"q": "generate a secure random token", "module": "secrets", "version": "3.12", "cat": "en"}
+{"q": "sample without replacement", "module": "random", "version": "3.13", "cat": "en"}
+{"q": "median of a list", "module": "statistics", "version": "3.12", "cat": "en"}
+{"q": "get the n smallest items", "module": "heapq", "version": "3.13", "cat": "en"}
+{"q": "insert into a sorted list", "module": "bisect", "version": "3.12", "cat": "en"}
+{"q": "difference between shallow and deep copy", "module": "copy", "version": "3.13", "cat": "en"}
+{"q": "security warning when loading data", "module": "pickle", "version": "3.12", "cat": "en"}
+{"q": "send an HTTP request with headers", "module": "urllib.request", "version": "3.13", "cat": "en"}
+{"q": "create a TCP server", "module": "socket", "version": "3.12", "cat": "en"}
+{"q": "assert that an exception is raised", "module": "unittest", "version": "3.13", "cat": "en"}
+{"q": "create a virtual environment", "module": "venv", "version": "3.12", "cat": "en"}
+{"q": "measure execution time of a snippet", "module": "timeit", "version": "3.13", "cat": "en"}
+{"q": "set precision of decimal arithmetic", "module": "decimal", "version": "3.12", "cat": "en"}
+{"q": "generate a random UUID", "module": "uuid", "version": "3.13", "cat": "en"}
+{"q": "attach a time zone to a datetime", "module": "zoneinfo", "version": "3.12", "cat": "en"}
+{"q": "read a TOML file", "module": "tomllib", "version": "3.13", "cat": "en"}
+{"q": "read an INI configuration file", "module": "configparser", "version": "3.12", "cat": "en"}
+{"q": "recursive file search", "module": "glob", "version": "3.13", "cat": "en"}
+{"q": "in memory text stream", "module": "io", "version": "3.12", "cat": "en"}
+{"q": "thread safe priority queue", "module": "queue", "version": "3.13", "cat": "en"}
+{"q": "reference an object without keeping it alive", "module": "weakref", "version": "3.12", "cat": "en"}
+{"q": "define an abstract method", "module": "abc", "version": "3.13", "cat": "en"}
+{"q": "sort with itemgetter", "module": "operator", "version": "3.12", "cat": "en"}
+{"q": "remove common leading whitespace", "module": "textwrap", "version": "3.13", "cat": "en"}
+{"q": "find close matches of a word", "module": "difflib", "version": "3.12", "cat": "en"}
+{"q": "pretty print nested data", "module": "pprint", "version": "3.13", "cat": "en"}
+{"q": "handle keyboard interrupt signal", "module": "signal", "version": "3.12", "cat": "en"}
+{"q": "compress data", "module": "gzip", "version": "3.13", "cat": "en"}
+{"q": "convertir un objet en chaîne JSON", "module": "json", "version": "3.12", "cat": "fr"}
+{"q": "lire les lignes d'un fichier CSV comme des dictionnaires", "module": "csv", "version": "3.13", "cat": "fr"}
+{"q": "créer un environnement virtuel", "module": "venv", "version": "3.12", "cat": "fr"}
+{"q": "récupérer la sortie d'une commande", "module": "subprocess", "version": "3.13", "cat": "fr"}
+{"q": "créer un répertoire temporaire", "module": "tempfile", "version": "3.12", "cat": "fr"}
+{"q": "éviter les injections SQL", "module": "sqlite3", "version": "3.13", "cat": "fr"}
+{"q": "calculer l'empreinte SHA-256 d'un fichier", "module": "hashlib", "version": "3.12", "cat": "fr"}
+{"q": "configurer le format des journaux", "module": "logging", "version": "3.13", "cat": "fr"}
+{"q": "JSONDecodeError when parsing a string", "module": "json", "version": "3.12", "cat": "depannage"}
+{"q": "RuntimeError event loop is already running", "module": "asyncio", "version": "3.13", "cat": "depannage"}
+{"q": "CalledProcessError non-zero exit status", "module": "subprocess", "version": "3.12", "cat": "depannage"}
+{"q": "csv Error field larger than field limit", "module": "csv", "version": "3.13", "cat": "depannage"}
+{"q": "UnpicklingError while loading a file", "module": "pickle", "version": "3.12", "cat": "depannage"}
+{"q": "OperationalError database is locked", "module": "sqlite3", "version": "3.13", "cat": "depannage"}
+{"q": "BadZipFile file is not a zip file", "module": "zipfile", "version": "3.12", "cat": "depannage"}
+{"q": "InvalidOperation exception in decimal", "module": "decimal", "version": "3.13", "cat": "depannage"}
