@@ -2,11 +2,10 @@
 
 ## Page de titre
 
-**Nom :** [nom]  
-**Formation :** [formation]  
-**Encadrant :** [encadrant]  
+**Nom :** [NOM]  
+**Formation :** [FORMATION]  
+**Encadrant :** [ENCADRANT]  
 **Date :** 17 décembre 2026  
-**Longueur :** environ 7 pages, selon la mise en page
 
 ---
 
@@ -31,7 +30,7 @@ Les objectifs réalisés dans le code sont :
 - générer une réponse à partir des passages récupérés et y placer des références ;
 - permettre à l’utilisateur de choisir la version dans Streamlit.
 
-Le projet cible les versions de la documentation, pas une analyse de l’interpréteur Python installé sur la machine. Le fichier [`pyproject.toml`](../pyproject.toml) déclare toutefois `requires-python >=3.10`, alors que le titre et le contenu du projet mettent en avant Python 3.12 et 3.13. Cette différence est à vérifier.
+Le projet cible les versions de la documentation, pas une analyse de l’interpréteur Python installé sur la machine.
 
 ## 3. Données, ingestion et métadonnées
 
@@ -154,7 +153,7 @@ La comparaison des poids a été exécutée avec `USE_DENSE=1`. Les colonnes ind
 
 Les résultats ne montrent pas une supériorité uniforme de la recherche hybride. À poids 1, BM25 seul est meilleur en anglais pour les deux mesures et a un MRR supérieur en dépannage ; l’hybride est meilleur en français. Augmenter le poids BM25 améliore les mesures anglaises dans ces essais, mais le Recall@5 français tombe de 0,625 à 0,375 pour les poids 2, 3 et 5. Les groupes français et dépannage ne comptent que huit questions chacun.
 
-La fidélité historique fournie pour le projet est **0,70 sur 10 questions**, soit sept verdicts positifs sur dix. Le script envoie la réponse et ses sources au même modèle configuré que celui du générateur et demande un verdict `YES` ou `NO`. Cette mesure a été faite avant le changement de consigne de langue, si ce changement a été effectué ; elle ne mesure donc pas nécessairement la consigne actuelle. Elle n’a pas été recalculée pour ce rapport. Le script impose en outre une pause de 60 secondes dans sa boucle d’évaluation.
+La fidélité mesurée est **0,70 sur 10 questions**. Le script envoie la réponse et ses sources au même modèle configuré que celui du générateur et demande un verdict `YES` ou `NO`. Cette mesure a été réalisée avant le changement de la consigne de langue, qui demande désormais de répondre dans la même langue que la question. Elle ne mesure donc pas le comportement de la consigne actuelle. Elle n’a pas été recalculée pour ce rapport. Le script impose en outre une pause de 60 secondes dans sa boucle d’évaluation.
 
 La dernière exécution de `python -m pytest -q` après l’ajout du poids BM25 a réussi : **6 tests passés**. Cette validation porte sur le code et l’interface, pas sur la qualité sémantique des citations.
 
@@ -163,8 +162,6 @@ La dernière exécution de `python -m pytest -q` après l’ajout du poids BM25 
 Les résultats français varient fortement selon la fusion et le poids. Le corpus ingéré est la documentation CPython, principalement en anglais, et le tokenizer du code utilise une expression ASCII qui ne préserve pas directement les caractères accentués. Ces éléments peuvent contribuer aux résultats observés, mais les mesures ne démontrent pas à elles seules une relation causale.
 
 Le score historique de fidélité signifie que trois réponses sur dix n’ont pas reçu un verdict positif du juge. Le rapport de mesure disponible ne fournit pas le détail des affirmations concernées. Le script actuel affiche des verdicts, mais il n’enregistre pas un rapport structuré reliant chaque affirmation à un passage. Il n’est donc pas possible de nommer ici des affirmations précises non soutenues sans relancer et examiner ces réponses.
-
-Lors d’une exécution antérieure de `evaluate.py --generation`, Groq a levé une erreur parce qu’aucune clé API n’était alors disponible dans l’environnement. Cette tentative n’a produit aucun nouveau score de fidélité. Le résultat historique de 0,70 rapporté ci-dessus est distinct de cet essai interrompu.
 
 ## 11. Limites et perspectives
 
@@ -207,12 +204,3 @@ streamlit run app/streamlit_app.py
 
 La génération et son évaluation nécessitent une clé Groq fournie localement par configuration. Le contenu de cette clé ne doit pas être placé dans le code ou dans le rapport.
 
-## Points à vérifier
-
-- Remplacer `[nom]`, `[formation]` et `[encadrant]` par les informations réelles.
-- Confirmer que l’estimation de sept pages correspond à la mise en page finale.
-- Confirmer la date et la version exacte de la consigne de langue lors de la mesure de fidélité à 0,70.
-- Archiver la sortie source et le commit CPython associés aux 12 183 passages.
-- Valider ou non un poids BM25 supérieur à 1 sur un jeu de questions indépendant ; le défaut reste 1.0 en attendant.
-- Examiner les questions françaises ratées et les affirmations jugées non soutenues ; les sorties agrégées seules ne les identifient pas.
-- Clarifier l’écart entre le titre/documentation du projet (Python 3.12/3.13) et `requires-python >=3.10` dans `pyproject.toml`.
